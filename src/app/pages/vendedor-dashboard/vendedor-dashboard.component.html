@@ -1,0 +1,237 @@
+<div class="dashboard-page">
+  <div class="dashboard-sidebar">
+    <div class="sidebar-header">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <h1>ReVende</h1>
+      </div>
+      <span class="user-role">Panel de Vendedor</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button 
+        class="nav-item"
+        [class.active]="activeTab === 'productos'"
+        (click)="activeTab = 'productos'"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        </svg>
+        Mis Productos
+      </button>
+
+      <button 
+        class="nav-item"
+        [class.active]="activeTab === 'articulos'"
+        (click)="activeTab = 'articulos'"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Mis Artículos
+      </button>
+
+      <button 
+        class="nav-item"
+        [class.active]="activeTab === 'nuevo'"
+        (click)="activeTab = 'nuevo'"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="16"/>
+          <line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        Nuevo Producto
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a routerLink="/" class="btn-back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+        Volver al inicio
+      </a>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+    <!-- Slots Info Card -->
+    <div class="slots-banner" *ngIf="slotInfo">
+      <div class="slots-info">
+        <h3>Slots Disponibles</h3>
+        <div class="slots-numbers">
+          <span class="slots-available">{{ slotInfo.slotsDisponibles }}</span>
+          <span class="slots-separator">/</span>
+          <span class="slots-total">{{ slotInfo.slotsTotal }}</span>
+        </div>
+      </div>
+      <div class="slots-bar">
+        <div 
+          class="slots-bar-fill"
+          [style.width.%]="(slotInfo.slotsUsados / slotInfo.slotsTotal) * 100"
+        ></div>
+      </div>
+      <p class="slots-description">
+        Estás usando {{ slotInfo.slotsUsados }} de {{ slotInfo.slotsTotal }} slots disponibles
+      </p>
+    </div>
+
+    <!-- Tab: Productos -->
+    <div class="tab-content" *ngIf="activeTab === 'productos'">
+      <div class="content-header">
+        <h2>Mis Productos</h2>
+        <p>Gestiona los productos que has creado</p>
+      </div>
+
+      <div class="productos-grid" *ngIf="productos.length > 0">
+        <div class="producto-card" *ngFor="let producto of productos">
+          <div class="producto-header">
+            <h3>{{ producto.nombre }}</h3>
+            <span class="badge" [ngClass]="getEstadoBadgeClass(producto.estado)">
+              {{ producto.estado }}
+            </span>
+          </div>
+          <p class="producto-descripcion">{{ producto.descripcion }}</p>
+          <div class="producto-footer">
+            <span class="producto-categoria">{{ producto.categoria?.nombre }}</span>
+            <span class="producto-fecha">{{ producto.fechaCreacion | date:'short' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="productos.length === 0">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        </svg>
+        <h3>No tienes productos creados</h3>
+        <p>Crea tu primer producto para comenzar a vender</p>
+        <button class="btn btn-primary" (click)="activeTab = 'nuevo'">Crear Producto</button>
+      </div>
+    </div>
+
+    <!-- Tab: Artículos -->
+    <div class="tab-content" *ngIf="activeTab === 'articulos'">
+      <div class="content-header">
+        <h2>Mis Artículos</h2>
+        <p>Artículos que has publicado para vender</p>
+      </div>
+
+      <div class="articulos-list" *ngIf="articulos.length > 0">
+        <div class="articulo-card" *ngFor="let articulo of articulos">
+          <div class="articulo-content">
+            <div class="articulo-info">
+              <h3>{{ articulo.producto.nombre }}</h3>
+              <p>{{ articulo.producto.descripcion }}</p>
+              <div class="articulo-meta">
+                <span class="articulo-precio">€{{ articulo.precio }}</span>
+                <span class="badge" [ngClass]="getEstadoBadgeClass(articulo.estado)">
+                  {{ articulo.estado }}
+                </span>
+              </div>
+            </div>
+            <div class="articulo-fecha">
+              Publicado: {{ articulo.fechaPublicacion | date:'short' }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="articulos.length === 0">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        <h3>No tienes artículos publicados</h3>
+        <p>Una vez que tus productos sean aprobados, podrás publicar artículos</p>
+      </div>
+    </div>
+
+    <!-- Tab: Nuevo Producto -->
+    <div class="tab-content" *ngIf="activeTab === 'nuevo'">
+      <div class="content-header">
+        <h2>Crear Nuevo Producto</h2>
+        <p>Completa la información para crear un nuevo producto</p>
+      </div>
+
+      <div class="form-card">
+        <form (ngSubmit)="crearProducto()">
+          <div class="form-group">
+            <label for="nombre">Nombre del producto *</label>
+            <input 
+              type="text" 
+              id="nombre"
+              [(ngModel)]="nuevoProducto.nombre"
+              name="nombre"
+              placeholder="Ej: iPhone 13 Pro"
+              [disabled]="isLoading"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="descripcion">Descripción *</label>
+            <textarea 
+              id="descripcion"
+              [(ngModel)]="nuevoProducto.descripcion"
+              name="descripcion"
+              rows="4"
+              placeholder="Describe el producto en detalle..."
+              [disabled]="isLoading"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="categoria">Categoría *</label>
+            <select 
+              id="categoria"
+              [(ngModel)]="nuevoProducto.categoriaId"
+              name="categoria"
+              [disabled]="isLoading"
+              required
+            >
+              <option [value]="0">Selecciona una categoría</option>
+              <option *ngFor="let cat of categorias" [value]="cat.id">
+                {{ cat.nombre }}
+              </option>
+            </select>
+          </div>
+
+          <div class="alert alert-info">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <span>Tu producto será enviado a revisión. Una vez aprobado, podrás publicar artículos.</span>
+          </div>
+
+          <div class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
+
+          <div class="success-message" *ngIf="successMessage">
+            {{ successMessage }}
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Crear Producto</span>
+            <span *ngIf="isLoading">Creando...</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

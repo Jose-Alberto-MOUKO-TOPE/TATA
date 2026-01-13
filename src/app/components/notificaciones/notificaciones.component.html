@@ -1,0 +1,60 @@
+<div class="notificaciones-container">
+  <button class="notif-toggle" (click)="togglePanel()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+      <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+    </svg>
+    <span class="badge" *ngIf="noLeidas > 0">{{ noLeidas }}</span>
+  </button>
+
+  <div class="notif-panel" *ngIf="mostrarPanel">
+    <div class="notif-header">
+      <h3>Notificaciones</h3>
+      <button class="btn-link" (click)="marcarTodasComoLeidas()" *ngIf="noLeidas > 0">
+        Marcar todas como leídas
+      </button>
+    </div>
+
+    <div class="notif-list">
+      <div 
+        *ngFor="let notif of notificaciones"
+        class="notif-item"
+        [class.unread]="!notif.leida"
+        [class.success]="notif.tipo === 'SUCCESS'"
+        [class.error]="notif.tipo === 'ERROR'"
+        [class.warning]="notif.tipo === 'WARNING'"
+        (click)="marcarComoLeida(notif)">
+        <div class="notif-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path *ngIf="notif.tipo === 'SUCCESS'" d="M20 6L9 17l-5-5"/>
+            <circle *ngIf="notif.tipo === 'INFO'" cx="12" cy="12" r="10"/>
+            <path *ngIf="notif.tipo === 'WARNING'" d="M12 2L2 22h20L12 2z"/>
+            <circle *ngIf="notif.tipo === 'ERROR'" cx="12" cy="12" r="10"/>
+            <line *ngIf="notif.tipo === 'ERROR'" x1="12" y1="8" x2="12" y2="12"/>
+            <line *ngIf="notif.tipo === 'ERROR'" x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <div class="notif-content">
+          <p>{{ notif.mensaje }}</p>
+          <span class="notif-time">{{ getTiempoTranscurrido(notif.fechaCreacion) }}</span>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="notificaciones.length === 0">
+        No tienes notificaciones
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notifications -->
+<div class="toast-container">
+  <div 
+    *ngFor="let toast of toasts"
+    class="toast"
+    [class.success]="toast.tipo === 'SUCCESS'"
+    [class.error]="toast.tipo === 'ERROR'"
+    [class.warning]="toast.tipo === 'WARNING'">
+    <p>{{ toast.mensaje }}</p>
+  </div>
+</div>

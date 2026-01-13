@@ -1,0 +1,75 @@
+<div class="producto-detalle-container">
+  <div class="producto-detalle" *ngIf="!loading && producto">
+    <div class="producto-imagenes">
+      <div class="imagen-principal">
+        <img [src]="articuloSeleccionado?.imagenes?.[0] || '/placeholder.svg?height=500&width=500'" 
+             [alt]="producto.nombre">
+      </div>
+      <div class="imagenes-thumbnails" *ngIf="articuloSeleccionado?.imagenes?.length > 1">
+        <img *ngFor="let imagen of articuloSeleccionado.imagenes" 
+             [src]="imagen" 
+             [alt]="producto.nombre"
+             class="thumbnail">
+      </div>
+    </div>
+
+    <div class="producto-info">
+      <h1>{{ producto.nombre }}</h1>
+      <p class="producto-descripcion">{{ producto.descripcion }}</p>
+      
+      <div class="producto-precio">
+        <span class="precio">{{ articuloSeleccionado?.precio | currency: 'EUR' }}</span>
+        <span class="estado-badge" [class]="'estado-' + articuloSeleccionado?.estado.toLowerCase()">
+          {{ articuloSeleccionado?.estado }}
+        </span>
+      </div>
+
+      <div class="articulos-disponibles" *ngIf="producto.articulos?.length > 1">
+        <h3>Artículos disponibles ({{ producto.articulos.length }})</h3>
+        <div class="articulos-lista">
+          <div *ngFor="let articulo of producto.articulos" 
+               class="articulo-opcion"
+               [class.seleccionado]="articulo.id === articuloSeleccionado?.id"
+               (click)="seleccionarArticulo(articulo)">
+            <img [src]="articulo.imagenes?.[0]" [alt]="producto.nombre">
+            <span>{{ articulo.precio | currency: 'EUR' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cantidad-selector">
+        <label>Cantidad:</label>
+        <div class="selector">
+          <button (click)="cantidad = cantidad > 1 ? cantidad - 1 : 1">-</button>
+          <input type="number" [(ngModel)]="cantidad" min="1" max="1">
+          <button (click)="cantidad = cantidad + 1" disabled>+</button>
+        </div>
+        <span class="nota">Solo hay 1 unidad disponible de este artículo</span>
+      </div>
+
+      <div class="acciones">
+        <button class="btn-agregar" (click)="agregarAlCarrito()">
+          Agregar al carrito
+        </button>
+        <button class="btn-comprar" (click)="comprarAhora()">
+          Comprar ahora
+        </button>
+      </div>
+
+      <div class="mensaje-carrito" *ngIf="mensajeCarrito">
+        {{ mensajeCarrito }}
+      </div>
+
+      <div class="detalles-vendedor">
+        <h3>Información del vendedor</h3>
+        <p><strong>Vendedor:</strong> {{ producto.vendedor?.nombre }}</p>
+        <p><strong>Categoría:</strong> {{ producto.categoria?.nombre }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Cargando producto...</p>
+  </div>
+</div>

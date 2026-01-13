@@ -1,0 +1,61 @@
+<header class="header">
+  <div class="container">
+    <nav class="nav">
+      <div class="nav-brand">
+        <a routerLink="/" class="logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#2563eb"/>
+            <path d="M12 10h8v3h-8v-3zm0 5h8v3h-8v-3zm0 5h8v3h-8v-3z" fill="white"/>
+          </svg>
+          <span class="brand-name">ReVende</span>
+        </a>
+      </div>
+
+      <ul class="nav-menu" [class.active]="menuOpen">
+        <li><a routerLink="/">Explorar</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#seguridad">Seguridad</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Show different buttons based on auth state -->
+        <ng-container *ngIf="currentUser$ | async as user; else notLoggedIn">
+          <!-- Agregando componente de notificaciones para usuarios autenticados -->
+          <app-notificaciones></app-notificaciones>
+          
+          <a routerLink="/carrito" class="btn-carrito">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+          </a>
+          
+          <div class="user-menu">
+            <button class="user-button">
+              <div class="user-avatar">{{ user.nombre?.charAt(0) || 'U' }}</div>
+              <span>{{ user.nombre }}</span>
+            </button>
+            <div class="user-dropdown">
+              <a [routerLink]="user.rol === 'VENDEDOR' ? '/vendedor/dashboard' : user.rol === 'ADMINISTRADOR' ? '/admin/dashboard' : '/'">
+                Mi panel
+              </a>
+              <button (click)="cerrarSesion()">Cerrar sesión</button>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-template #notLoggedIn>
+          <a routerLink="/login" class="btn btn-ghost">Iniciar sesión</a>
+          <a routerLink="/registro" class="btn btn-primary">Vender artículo</a>
+        </ng-template>
+      </div>
+
+      <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </div>
+</header>

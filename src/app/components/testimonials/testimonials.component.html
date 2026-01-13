@@ -1,0 +1,68 @@
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header-center">
+      <h2>Lo que dicen nuestros usuarios</h2>
+      <p class="section-subtitle">
+        Miles de personas confían en ReVende cada día para comprar y vender con total seguridad.
+      </p>
+    </div>
+
+    <div class="testimonials-carousel">
+      <button class="carousel-btn prev" (click)="prev()">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <div class="testimonial-card">
+        <div class="stars">
+          <svg *ngFor="let star of getStars(testimonios[currentIndex].rating)" 
+               width="20" height="20" 
+               fill="currentColor" 
+               viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+
+        <svg class="quote-icon" width="48" height="48" fill="currentColor" viewBox="0 0 24 24" opacity="0.1">
+          <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/>
+        </svg>
+
+        <p class="testimonial-text">
+          "{{ testimonios[currentIndex].comentario }}"
+        </p>
+
+        <div class="testimonial-author">
+          <div class="author-avatar">{{ testimonios[currentIndex].avatar }}</div>
+          <div class="author-info">
+            <div class="author-name">{{ testimonios[currentIndex].nombre }}</div>
+            <div class="author-product">Comprador/a · {{ testimonios[currentIndex].producto }}</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-btn next" (click)="next()">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="carousel-dots">
+      <button 
+        *ngFor="let testimonio of testimonios; let i = index"
+        class="dot"
+        [class.active]="i === currentIndex"
+        (click)="goToSlide(i)"
+      ></button>
+    </div>
+
+    <div class="autoplay-label">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" stroke-width="2"/>
+        <path d="M12 6v6l4 2"/>
+      </svg>
+      Reproducción automática
+    </div>
+  </div>
+</section>
