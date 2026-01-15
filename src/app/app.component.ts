@@ -1,13 +1,28 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
+import { HeaderComponent } from './components/header/header.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  imports: [CommonModule, RouterOutlet, HeaderComponent],
+  template: `
+    <app-header></app-header>
+    <main>
+      <router-outlet></router-outlet>
+    </main>
+  `,
+  styles: []
 })
 export class AppComponent {
-  title = 'tata-frontend';
+  title = 'TATA E-Commerce';
+
+  constructor() {
+    // Forzar recarga de usuario al iniciar la app
+    const savedUser = localStorage.getItem('tata_usuario');
+    if (savedUser) {
+      console.log('Usuario cargado al iniciar:', JSON.parse(savedUser));
+    }
+  }
 }
